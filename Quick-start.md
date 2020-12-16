@@ -62,6 +62,21 @@ Upload your package archive:
 twine upload -r $REPO_NAME dist/*
 ```
 
+Example workflow
+----------------
+
+```bash
+git clone ... python-myproject
+cd python-myproject
+# edit project:
+# - rename pkgname to your project name, e.g. myproject
+# - edit requirements files
+source ./venv/bin/activate
+(venv) make init-dev init
+(venv) # edit sources, test
+(venv) make archive
+(venv) make pypi-test-upload
+```
 
 [1]: https://setuptools.readthedocs.io/en/latest/
 [2]: https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a
