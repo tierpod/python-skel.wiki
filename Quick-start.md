@@ -73,7 +73,7 @@ cd python-myproject
 # - edit requirements files
 source ./venv/bin/activate
 (venv) make init-dev init
-(venv) # edit sources, test
+(venv) # edit sources, test, bump setup.py version
 (venv) make archive
 (venv) make pypi-test-upload
 ```
