@@ -1,7 +1,7 @@
 Quick start
 ===========
 
-This project can be used as a template for new projects and packages, or as an example. Feel free to read sources of popular python projects to adopt it in your way.
+This project can be used as a template for new projects and packages, or as an example. Feel free to read sources of popular python projects to adopt they in your way.
 
 Directories and files
 ---------------------
