@@ -16,6 +16,20 @@ Directories and files
 * setup.py - [setuptools][1] configuration, this file describes package metadata
 * Makefile - commands for preparing dev environment, creating package archive, uploading to pypi, etc. If you don't like Makefile syntax, you can replace it with bash scripts.
 
+How to create package archive
+-----------------------------
+
+Bump package version in setup.py if needed, and run:
+
+```bash
+python setup.py sdist bdist_wheel
+```
+
+What the difference between sdist and bdist? [Both][3] have [cons and pros][2]. Use both if you can - pip will always choose a wheel file over sdist file, but it will be able to fall back to sdist.
+
+* sdist - source distribution, contains all sources, setup.py is executing on the host
+* bdist - built distribution, can contain precompiled sources (*.pyc, C modules). Use bdist_wheel instead of bdist_egg!
+
 How to upload package
 ---------------------
 
@@ -49,4 +63,6 @@ twine upload -r $REPO_NAME dist/*
 ```
 
 
-[1]: https://setuptools.readthedocs.io/en/latest/ 
+[1]: https://setuptools.readthedocs.io/en/latest/
+[2]: https://medium.com/ochrona/understanding-python-package-distribution-types-25d53308a9a
+[3]: https://stackoverflow.com/questions/6292652/what-is-the-difference-between-an-sdist-tar-gz-distribution-and-an-python-egg
