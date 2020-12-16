@@ -45,12 +45,12 @@ index-servers = localrepo pypi testpypi
 repository = http://$LOCALREPO_ADDR/
 username = myusername
 
-# test pypi repo, use this for testing purposes
+# public test pypi repo, use this for testing purposes
 [testpypi]
 repository = https://test.pypi.org/legacy/
 username = myusername
 
-# main pypi repo, use this one to upload package to pypi.org
+# public pypi repo, use this one to upload package to pypi.org
 [pypi]
 username = myusername
 ```
@@ -60,6 +60,25 @@ Upload your package archive:
 ```bash
 # where REPO_NAME is localrepo, testpypi or pypi
 twine upload -r $REPO_NAME dist/*
+```
+
+How to install package from private repo
+----------------------------------------
+
+You can configure pip (`/etc/pip.conf` or `~/.config/pip/pip.conf`):
+
+```ini
+[global]
+index = https://$LOCALREPO_ADDR
+index-url = https://$LOCALREPO_ADDR/simple
+extra-index-url = https://pypi.org/simple
+# trusted-host = set it if your repo doesn't have valid HTTPS certificate
+```
+
+or you can use
+
+```bash
+pip install -U --extra-index-url https://$LOCALREPO_ADDR/simple pkgname
 ```
 
 Example workflow
